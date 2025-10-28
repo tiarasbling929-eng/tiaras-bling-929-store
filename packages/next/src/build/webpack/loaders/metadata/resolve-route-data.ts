@@ -78,6 +78,15 @@ export function resolveSitemap(data: MetadataRoute.Sitemap): string {
         }" />\n`
       }
     }
+
+    const medias = item.alternates?.media
+    if (medias && Object.keys(medias).length) {
+      for (const media in medias) {
+        content += `<xhtml:link rel="alternate" media="${media}" href="${
+          medias[media as keyof typeof medias]
+        }" />\n`
+      }
+    }
     if (item.images?.length) {
       for (const image of item.images) {
         content += `<image:image>\n<image:loc>${image}</image:loc>\n</image:image>\n`
